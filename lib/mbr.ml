@@ -33,7 +33,7 @@ module Geometry = struct
     let y = Cstruct.get_uint8 buf 1 in
     let z = Cstruct.get_uint8 buf 2 in
     let sectors = y land 0b0111111 in
-    let cylinders = (y lsl 2) lor z in
+    let cylinders = ((y land 0xc0) lsl 2) lor z in
     Ok { cylinders; heads; sectors }
 
   let of_lba_size x =
